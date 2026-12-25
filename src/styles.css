@@ -1,0 +1,546 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(0.23436 0.02332 277.09);
+  --site-import-background: oklch(0.23436 0.02332 277.09);
+  --foreground: oklch(0 0 0);
+  --site-import-foreground: oklch(0 0 0);
+  --primary: oklch(0.74398 0.04128 266.39);
+  --site-import-primary: oklch(0.74398 0.04128 266.39);
+  --primary-foreground: oklch(0.145 0 0);
+  --site-import-primary-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.89924 0.16183 164.11);
+  --site-import-accent: oklch(0.89924 0.16183 164.11);
+  --muted-foreground: oklch(0.64983 0.03629 266.76);
+  --site-import-muted-foreground: oklch(0.64983 0.03629 266.76);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: Oxanium, sans-serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+}
+@theme reference {
+  --aspect-video: 16 / 9;
+  --blur-lg: 16px;
+  --blur-xs: 4px;
+  --breakpoint-lg: 1331px;
+  --breakpoint-md: 1017px;
+  --breakpoint-sm: 949px;
+  --color-account-border: color-mix(in oklab, #858fa6 12%, transparent);
+  --color-account-desktop-card-foreground: color-mix(in oklab, #3c4357 40%, transparent);
+  --color-account-mobile-card-foreground: color-mix(in oklab, #3c4357 40%, transparent);
+  --color-account-surface-desktop: #262c3e;
+  --color-account-surface-mobile: color-mix(in oklab, #262c3e 80%, transparent);
+  --color-activity-feed-hover-gradient-end: color-mix(in oklab, #262c3e 0%, transparent);
+  --color-activity-feed-hover-gradient-start: color-mix(in oklab, #262c3e 30%, transparent);
+  --color-avatar-stealth-background: #262c3e;
+  --color-background-overlay: color-mix(in oklab, #262c3e 96%, transparent);
+  --color-background-primary: #1b1d29;
+  --color-background-secondary: #202433;
+  --color-badge-blue: #00e5ff;
+  --color-badge-blue-background: color-mix(in oklab, #00e5ff 6%, transparent);
+  --color-badge-blue-dark: #00e5ff;
+  --color-badge-blue-light: #008cbf;
+  --color-badge-gray: #99a5bf;
+  --color-badge-gray-background: color-mix(in oklab, #99a5bf 6%, transparent);
+  --color-badge-gray-base: #99a5bf;
+  --color-badge-green: #5cffc1;
+  --color-badge-green-background: color-mix(in oklab, #5cffc1 6%, transparent);
+  --color-badge-orange: #f96;
+  --color-badge-orange-background: color-mix(in oklab, #f96 6%, transparent);
+  --color-badge-orange-dark: #f96;
+  --color-badge-orange-light: #e66525;
+  --color-badge-red: #ff6b6b;
+  --color-badge-red-background: color-mix(in oklab, #ff6b6b 6%, transparent);
+  --color-badge-yellow: #ffd966;
+  --color-badge-yellow-background: color-mix(in oklab, #ffd966 6%, transparent);
+  --color-base-1: #f4f6f9;
+  --color-base-10: #3c4357;
+  --color-base-11: #262c3e;
+  --color-base-12: #242837;
+  --color-base-13: #202433;
+  --color-base-14: #1b1d29;
+  --color-base-15: #a0acc7;
+  --color-base-16: #2d354c;
+  --color-base-17: #293146;
+  --color-base-2: #f5f6f8;
+  --color-base-3: #e3e9ef;
+  --color-base-4: #eaeef3;
+  --color-base-5: #e5e8f0;
+  --color-base-6: #dde4ec;
+  --color-base-7: #b8c2da;
+  --color-base-8: #858fa6;
+  --color-base-9: #525b70;
+  --color-border: color-mix(in oklab, #262c3e 80%, transparent);
+  --color-bottom-navigation-background: color-mix(in oklab, #262c3e 70%, transparent);
+  --color-bottom-navigation-border-gradient-end: color-mix(in oklab, #fff 0%, transparent);
+  --color-bottom-navigation-border-gradient-start: color-mix(in oklab, #fff 10%, transparent);
+  --color-bottom-navigation-selected-foreground: #5cffc1;
+  --color-bottom-navigation-selected-surface: color-mix(in oklab, #5cffc1 6%, transparent);
+  --color-button-primary: #5cffc1;
+  --color-button-primary-foreground: #1b1d29;
+  --color-button-secondary: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-button-secondary-foreground: #fff;
+  --color-chart-negative-fill-end: #ff6b6b33;
+  --color-chart-negative-fill-start: #ff6b6b0d;
+  --color-chart-negative-stroke: #ff6b6b;
+  --color-chart-positive-fill-end: #5cffc10d;
+  --color-chart-positive-fill-start: #5cffc133;
+  --color-chart-positive-stroke: #5cffc1;
+  --color-chat-field-background: color-mix(in oklab, #3c4357 30%, transparent);
+  --color-chat-field-border: color-mix(in oklab, #525b70 20%, transparent);
+  --color-chat-field-border-focused: color-mix(in oklab, #525b70 50%, transparent);
+  --color-chat-overlay: color-mix(in oklab, #202433 60%, transparent);
+  --color-chat-pinned-rain-selected-bg: color-mix(in oklab, #3c4357 80%, transparent);
+  --color-chat-quick-actions-background: color-mix(in oklab, #2d354c 80%, transparent);
+  --color-chat-quick-actions-stroke: color-mix(in oklab, #3c4357 40%, transparent);
+  --color-chat-rain-details-bg: #3c4357;
+  --color-chat-role-admin: #d380ff;
+  --color-chat-role-admin-background: #33304d;
+  --color-chat-role-affiliates: #8c8aff;
+  --color-chat-role-affiliates-background: #262c3e;
+  --color-chat-role-host: #8c8aff;
+  --color-chat-role-moderator: #e6ff2d;
+  --color-chat-role-moderator-background: #2c323d;
+  --color-chat-role-support: #00e5ff;
+  --color-chat-role-support-background: #253244;
+  --color-chat-tier-diamond: #94f2ff;
+  --color-chat-tier-emerald: #59e889;
+  --color-chat-tier-low: #fff;
+  --color-chat-tier-obsidian: #b8b4ff;
+  --color-chat-tier-platinum: #abd9f7;
+  --color-chat-toast-background: color-mix(in oklab, #858fa6 40%, transparent);
+  --color-chat-vip-gold: #ffdf7e;
+  --color-chat-vip-silver: #dbdbdb;
+  --color-control-primary: color-mix(in oklab, #262c3e 60%, transparent);
+  --color-control-primary-active: color-mix(in oklab, #3c4357 50%, transparent);
+  --color-control-primary-active-solid: #2c3040;
+  --color-control-primary-foreground: #a0acc7;
+  --color-control-primary-foreground-active: #fff;
+  --color-control-primary-solid: #222636;
+  --color-control-secondary: #262c3e;
+  --color-control-secondary-active: color-mix(in oklab, #3c4357 60%, transparent);
+  --color-control-secondary-active-solid: #313749;
+  --color-control-secondary-foreground: #b8c2da;
+  --color-control-secondary-foreground-active: #fff;
+  --color-currencies-flat-background: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-default-gradient-end: color-mix(in oklab, #262c3e 0%, transparent);
+  --color-default-gradient-start: color-mix(in oklab, #262c3e 60%, transparent);
+  --color-deposit-button-background: color-mix(in oklab, #3c4357 80%, transparent);
+  --color-effect-glassmorphism: #5956ff;
+  --color-effect-glow: color-mix(in oklab, #5cffc1 40%, transparent);
+  --color-effect-glow-negative: color-mix(in oklab, #de1135 40%, transparent);
+  --color-effect-glow-soft: color-mix(in oklab, #5cffc1 20%, transparent);
+  --color-favorite-active: #ff6b6b;
+  --color-favorite-background: color-mix(in oklab, #262c3e 60%, transparent);
+  --color-favorite-default: #fff;
+  --color-field-background: color-mix(in oklab, #000 20%, transparent);
+  --color-foreground-border-2: color-mix(in oklab, #858fa6 20%, transparent);
+  --color-foreground-border-3: color-mix(in oklab, #858fa6 8%, transparent);
+  --color-foreground-dark: #1b1d29;
+  --color-foreground-highlight-1: #5cffc1;
+  --color-foreground-highlight-2: #ffd966;
+  --color-foreground-light: #fff;
+  --color-foreground-muted-1: #858fa6;
+  --color-foreground-muted-2: #525b70;
+  --color-foreground-muted-3: #a0acc7;
+  --color-foreground-primary: #fff;
+  --color-foreground-secondary: color-mix(in oklab, #fff 90%, transparent);
+  --color-foreground-selected-primary: #1b1d29;
+  --color-foreground-selected-secondary: #5cffc1;
+  --color-foreground-tertiary: color-mix(in oklab, #fff 60%, transparent);
+  --color-foreground-text: #dde4ec;
+  --color-game-tile-placeholder-icon-background: #363a4c;
+  --color-game-tile-placeholder-provider-background: #00000026;
+  --color-gameplay-currency-selector: color-mix(in oklab, #1b1d29 20%, transparent);
+  --color-gameplay-favorite-background: color-mix(in oklab, #ff6b6b 10%, transparent);
+  --color-gameplay-game-overlay: color-mix(in oklab, #1b1d29 40%, transparent);
+  --color-gameplay-info-background: #202433;
+  --color-gameplay-info-border: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-gameplay-pop-out-button-disabled: color-mix(in oklab, #202433 40%, transparent);
+  --color-gameplay-pop-out-button-primary: #202433;
+  --color-gameplay-pop-out-volume-control-background: color-mix(in oklab, #293146 50%, transparent);
+  --color-gameplay-provably-fair-background: color-mix(in oklab, #5cffc1 6%, transparent);
+  --color-games-counter-selected-background: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-games-counter-selected-foreground: #fff;
+  --color-games-foreground-border: color-mix(in oklab, #525b70 15%, transparent);
+  --color-games-foreground-muted: color-mix(in oklab, #3c4357 30%, transparent);
+  --color-games-game-background: #202433;
+  --color-glow-notification: #de1135;
+  --color-gradient-faded-text-end: color-mix(in oklab, #858fa6 40%, transparent);
+  --color-gradient-faded-text-start: color-mix(in oklab, #fff 60%, transparent);
+  --color-gradient-green-end: color-mix(in oklab, #5cffc1 0%, transparent);
+  --color-gradient-green-start: #5cffc1;
+  --color-gradient-persist-end: color-mix(in oklab, #1b1d29 0%, transparent);
+  --color-gradient-persist-start: #1b1d29;
+  --color-gradient-primary-end: color-mix(in oklab, #1b1d29 0%, transparent);
+  --color-gradient-primary-start: #1b1d29;
+  --color-gradient-rewards-end: #00a685;
+  --color-gradient-rewards-start: #5cffc1;
+  --color-gradient-secondary-end: color-mix(in oklab, #202433 0%, transparent);
+  --color-gradient-secondary-start: #202433;
+  --color-green-1: #5cffc1;
+  --color-green-2: #2ed2a3;
+  --color-green-3: #00a685;
+  --color-header-background: color-mix(in oklab, #1b1d29 97%, transparent);
+  --color-highlighted-gradient-end: color-mix(in oklab, #5cffc1 0%, transparent);
+  --color-highlighted-gradient-start: color-mix(in oklab, #5cffc1 10%, transparent);
+  --color-inline-message-alert-background: color-mix(in oklab, #ffd966 6%, transparent);
+  --color-inline-message-alert-foreground: #ffd966;
+  --color-inline-message-error-background: color-mix(in oklab, #ffd966 5%, transparent);
+  --color-intercom-background: #4839d1;
+  --color-list-item-background: color-mix(in oklab, #262c3e 60%, transparent);
+  --color-list-item-background-2: color-mix(in oklab, #858fa6 8%, transparent);
+  --color-menu-background: color-mix(in oklab, #2d354c 90%, transparent);
+  --color-menu-border: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-menu-gradient-end: color-mix(in oklab, #262c3e 0%, transparent);
+  --color-menu-gradient-persist-soft: #1b1d29;
+  --color-menu-gradient-start: color-mix(in oklab, #262c3e 80%, transparent);
+  --color-negative: #ff6b6b;
+  --color-neutral: #5956ff;
+  --color-odds-button-boosted: #c6ff3d;
+  --color-pill-inactive-background: color-mix(in oklab, #262c3e 60%, transparent);
+  --color-positive: #2ed2a3;
+  --color-profile-floating-button-end: color-mix(in oklab, #262c3e 0%, transparent);
+  --color-profile-floating-button-start: #262c3e;
+  --color-profile-logo-watermark: #3c4357;
+  --color-profile-table-background: color-mix(in oklab, #858fa6 8%, transparent);
+  --color-profile-tier-glow-base: oklab(72.0739% -.0156013 -.0227237/.4);
+  --color-profile-tier-glow-bronze: oklab(81.6788% .0269312 .025815/.4);
+  --color-profile-tier-glow-diamond: oklab(83.6128% -.0488302 -.0242988/.5);
+  --color-profile-tier-glow-emerald: oklab(82.208% -.185543 .123685/.3);
+  --color-profile-tier-glow-gold: oklab(85.1607% .0124742 .130259/.2);
+  --color-profile-tier-glow-obsidian: oklab(56.4147% .0257082 -.240817/.4);
+  --color-profile-tier-glow-platinum: oklab(68.022% -.0208247 -.0947749/.2);
+  --color-profile-tier-glow-silver: color-mix(in oklab, #fff 20%, transparent);
+  --color-purple-1: #7c79ff;
+  --color-purple-2: #5956ff;
+  --color-purple-3: #4839d1;
+  --color-qrcode-background: #fff;
+  --color-radio-background-disabled: color-mix(in oklab, #000 30%, transparent);
+  --color-radio-background-off: color-mix(in oklab, #000 30%, transparent);
+  --color-radio-background-on: color-mix(in oklab, #000 30%, transparent);
+  --color-radio-disabled: color-mix(in oklab, #5cffc1 30%, transparent);
+  --color-radio-selected: #5cffc1;
+  --color-rate-refresher-background: color-mix(in oklab, #858fa6 20%, transparent);
+  --color-red-1: #ff6b6b;
+  --color-red-2: #de1135;
+  --color-red-3: #a80e2a;
+  --color-rewards-card-background: color-mix(in oklab, #3c4357 40%, transparent);
+  --color-rewards-circular-progress: #5956ff;
+  --color-rewards-circular-progress-background: color-mix(in oklab, #1b1d29 60%, transparent);
+  --color-rewards-circular-progress-complete: #5cffc1;
+  --color-rewards-circular-progress-glow: color-mix(in oklab, #5956ff 30%, transparent);
+  --color-rewards-circular-progress-glow-complete: #5cffc1;
+  --color-rewards-green-glow: #5cffc1;
+  --color-rewards-green-glow-2: color-mix(in oklab, #5cffc1 20%, transparent);
+  --color-rewards-hosted-card-icon-bg: #202433;
+  --color-rewards-icon-bg-2: color-mix(in oklab, #1b1d29 60%, transparent);
+  --color-rewards-icon-gradient-end: color-mix(in oklab, #858fa6 40%, transparent);
+  --color-rewards-icon-gradient-start: #858fa6;
+  --color-rewards-icon-inner-shadow: color-mix(in oklab, #858fa6 0%, transparent);
+  --color-rewards-progress-background: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-rewards-progress-bg: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-rewards-purple-glow: #5956ff;
+  --color-rewards-purple-glow-2: color-mix(in oklab, #5956ff 40%, transparent);
+  --color-rewards-vip-text-left: #fff;
+  --color-rewards-vip-text-right: #ffd966;
+  --color-rewards-vip-transfer-glow: #ffd966;
+  --color-rewards-vip-transfer-gradient-end: #fff1c6;
+  --color-rewards-vip-transfer-gradient-start: #ffd966;
+  --color-rewards-white-glow: color-mix(in oklab, #fff 20%, transparent);
+  --color-rewards-yellow-glow: #ffd966;
+  --color-rewards-yellow-glow-2: color-mix(in oklab, #ffd966 60%, transparent);
+  --color-rewards-yellow-glow-3: color-mix(in oklab, #ffd966 20%, transparent);
+  --color-rewards-yellow-gradient-end: color-mix(in oklab, #ffd966 0%, transparent);
+  --color-rewards-yellow-gradient-start: #ffd966;
+  --color-search-divider: color-mix(in oklab, #a0acc7 7%, transparent);
+  --color-search-hint: color-mix(in oklab, #858fa6 80%, transparent);
+  --color-search-hotkey-border: color-mix(in oklab, #a0acc7 10%, transparent);
+  --color-search-hotkey-foreground: #a0acc7;
+  --color-search-hotkey-pressed-background: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-search-hotkey-pressed-foreground: #fff;
+  --color-search-hotkeys-background: color-mix(in oklab, #262c3e 90%, transparent);
+  --color-skeleton-foreground: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-specifics-vault-gradient-bottom: #ffd966;
+  --color-status-failed-background: color-mix(in oklab, #ff6b6b 10%, transparent);
+  --color-status-failed-foreground: #ff6b6b;
+  --color-surface-1: #202433;
+  --color-surface-10: color-mix(in oklab, #858fa6 8%, transparent);
+  --color-surface-2: #262c3e;
+  --color-surface-3: color-mix(in oklab, #3c4357 40%, transparent);
+  --color-surface-4: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-surface-5: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-surface-6: color-mix(in oklab, #262c3e 80%, transparent);
+  --color-surface-8: color-mix(in oklab, #1b1d29 30%, transparent);
+  --color-surface-backdrop: color-mix(in oklab, #1b1d29 40%, transparent);
+  --color-surface-control: color-mix(in oklab, #262c3e 96%, transparent);
+  --color-surface-dimmed: color-mix(in oklab, #fff 5%, transparent);
+  --color-surface-drawer: color-mix(in oklab, #262c3e 90%, transparent);
+  --color-surface-header: color-mix(in oklab, #1b1d29 90%, transparent);
+  --color-surface-highlighted: color-mix(in oklab, #00a685 6%, transparent);
+  --color-surface-interactive: color-mix(in oklab, #3c4357 60%, transparent);
+  --color-surface-interactive-2: color-mix(in oklab, #3c4357 30%, transparent);
+  --color-surface-interactive-3: #3c4357;
+  --color-surface-interactive-4: color-mix(in oklab, #fff 3%, transparent);
+  --color-surface-interactive-negative: color-mix(in oklab, #ff6b6b 5%, transparent);
+  --color-surface-interactive-warning: color-mix(in oklab, #ffd966 6%, transparent);
+  --color-surface-notification: #ff6b6b;
+  --color-surface-selected-primary: #5cffc1;
+  --color-surface-selected-secondary: color-mix(in oklab, #5cffc1 6%, transparent);
+  --color-surface-stats: color-mix(in oklab, #3c4357 30%, transparent);
+  --color-tabs-background: color-mix(in oklab, #1b1d29 70%, transparent);
+  --color-tier-badge-base-center: #95a8b4;
+  --color-tier-badge-base-edge: #687c8b;
+  --color-tier-badge-bronze-center: #ffe6dc;
+  --color-tier-badge-bronze-edge: #b39c95;
+  --color-tier-badge-gold-center: #fcfc87;
+  --color-tier-badge-gold-edge: #c9a454;
+  --color-tier-badge-silver-center: #fff;
+  --color-tier-badge-silver-edge: #b6b7b8;
+  --color-toast-background: color-mix(in oklab, #262c3e 70%, transparent);
+  --color-toast-background-hover: color-mix(in oklab, #858fa6 15%, transparent);
+  --color-toast-border: color-mix(in oklab, #858fa6 30%, transparent);
+  --color-toast-icon-background: #202433;
+  --color-toast-progressive-surface: color-mix(in oklab, #858fa6 10%, transparent);
+  --color-toggle-background-off: color-mix(in oklab, #000 30%, transparent);
+  --color-toggle-background-on: color-mix(in oklab, #000 30%, transparent);
+  --color-toggle-background-on-disabled: color-mix(in oklab, #000 30%, transparent);
+  --color-toggle-off: #f4f6f9;
+  --color-toggle-off-disabled: color-mix(in oklab, #3c4357 60%, transparent);
+  --color-toggle-on: #5cffc1;
+  --color-toggle-on-disabled: color-mix(in oklab, #5cffc1 30%, transparent);
+  --color-tooltip-background: #3c4357;
+  --color-warning: #ffd966;
+  --color-yellow-1: #ffd966;
+  --color-yellow-2: #f6bc2f;
+  --color-yellow-3: #d8a000;
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-spring: linear(0, .0154056, .056807, .117565, .191849, .27464, .361712, .449592, .535504, .61731, .693439, .762814, .824784, .879051, .925611, .964685, .996673, 1.0221, 1.04158, 1.05577, 1.06536, 1.07101, 1.07338, 1.07308, 1.07067, 1.06667, 1.06152, 1.05562, 1.0493, 1.04284, 1.03644, 1.0303, 1.02454, 1.01925, 1.01449, 1.01029, 1.00666, 1.00359, 1.00105, 1);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-oxanium: Oxanium, sans-serif;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --leading-normal: 1.5;
+  --radius-0: 0px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-2: 2px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-4: 4px;
+  --radius-40: 40px;
+  --radius-48: 48px;
+  --radius-56: 56px;
+  --radius-6: 6px;
+  --radius-64: 64px;
+  --radius-8: 8px;
+  --spacing-0: 0px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-2: 2px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-4: 4px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-6: 6px;
+  --spacing-64: 64px;
+  --spacing-8: 8px;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25 / .875);
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1 / .75);
+  --tracking-100: 1em;
+  --tracking-20: .2em;
+  --tracking-40: .4em;
+  --tracking-80: .8em;
+}
+/* site-import tokens: end */
